@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criativo 1 - V1 (Claude Style)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-claude: #0c0c15; /* Escuro original do Claude */
+            --accent-claude: #f59e0b; /* Laranja original do Claude */
+            --text-white: #ffffff;
+            --text-dim: rgba(255,255,255,0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-claude);
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Container Story (1080x1920) */
+        .story-container {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            background-color: var(--bg-claude);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Safe Zone (1080x1080 Centered) */
+        .safe-zone {
+            width: 1080px;
+            height: 1080px;
+            margin-top: 420px; /* (1920 - 1080) / 2 */
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 80px;
+            /* Border para auxiliar na visualização do designer (pode remover depois) */
+            /* border: 1px dashed rgba(255,255,255,0.1); */
+        }
+
+        .top-harmony, .bottom-harmony {
+            position: absolute;
+            left: 0;
+            width: 1080px;
+            height: 420px;
+            z-index: 1;
+        }
+        .top-harmony { top: 0; background: linear-gradient(to bottom, #08080f, var(--bg-claude)); }
+        .bottom-harmony { bottom: 0; background: linear-gradient(to top, #08080f, var(--bg-claude)); }
+
+        /* Typography */
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 110px;
+            font-weight: 900;
+            color: var(--text-white);
+            line-height: 1.1;
+            margin-bottom: 40px;
+        }
+
+        .headline span {
+            color: var(--accent-claude);
+            display: block;
+        }
+
+        .sub-headline {
+            font-size: 38px;
+            font-weight: 500;
+            color: var(--text-white);
+            margin-bottom: 80px;
+            line-height: 1.4;
+        }
+
+        .cta-btn {
+            background-color: var(--accent-claude);
+            color: #000;
+            font-size: 38px;
+            font-weight: 700;
+            padding: 40px 0;
+            border-radius: 24px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .footer-info {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 26px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(245,158,11,0.1);
+            border: 2px solid rgba(245,158,11,0.3);
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-claude);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Fridge elements adapted from Claude's original */
+        .bg-element {
+            position: absolute;
+            right: -100px;
+            top: 200px;
+            font-size: 700px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.02);
+            font-family: serif;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="story-container">
+        <!-- Imagem de fundo expandida (estilo V3) -->
+        <img src="kitchen.png" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.5; z-index:0;" />
+        
+        <div class="overlay" style="position:absolute; inset:0; background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 60%); z-index:1;"></div>
+
+        <div class="badge">TEMEM.CASA</div>
+        
+        <!-- Safe Zone (1080x1080 Centered) -->
+        <div class="safe-zone" style="display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; height:1080px; margin-top:420px; padding:120px 80px; position:relative; z-index:10;">
+            
+            <div class="headline" style="font-size:130px; margin-bottom:0;">
+                Geladeira cheia.<br>
+                <span>Cabeça vazia.</span>
+                Todo dia.
+            </div>
+            
+            <div class="sub-headline" style="font-size:48px; max-width:900px; margin-bottom:0;">
+                O TemEmCasa <b>gera sua receita</b> em 30 segundos.<br>
+                Com o que você já tem em casa.
+            </div>
+
+            <div style="width:100%;">
+                <div class="cta-btn" style="font-size:42px; padding:45px 0; line-height:1.2;">
+                    Clique abaixo em "Saiba Mais"<br>e gera sua receita agora →
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            A partir de R$ 5,00 · Sem baixar nada · Direto no celular
+        </div>
+
+        <div class="bottom-harmony"></div>
+    </div>
+</body>
+</html>

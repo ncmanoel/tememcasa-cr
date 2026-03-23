@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criativo 1 - V3 (Full Bleed Premium)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0C0D0A;
+            --amber: #f59e0b; /* Laranja Claude */
+            --parchment: #ffffff; /* Branco Claude */
+            --stone: #9A9690;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--ink);
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .full-canvas {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            background-color: var(--ink);
+            padding: 160px 80px 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Graphics */
+        .noise {
+            position: absolute;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 100% 20%, rgba(201, 151, 90, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 0% 80%, rgba(181, 132, 72, 0.1) 0%, transparent 40%);
+            z-index: 1;
+        }
+
+        /* Content Area */
+        .brand-header {
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--parchment);
+        }
+        .brand-header em { color: var(--amber); font-style: italic; }
+
+        .main-content {
+            z-index: 10;
+            margin-top: 100px;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 156px;
+            font-weight: 900;
+            color: var(--parchment);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin-bottom: 60px;
+        }
+
+        .headline em {
+            font-style: italic;
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .separator {
+            width: 120px;
+            height: 4px;
+            background: var(--amber);
+            margin-bottom: 60px;
+        }
+
+        .sub-headline {
+            font-size: 52px;
+            color: var(--parchment);
+            line-height: 1.4;
+            max-width: 800px;
+            font-weight: 400;
+        }
+
+        .sub-headline b { color: var(--amber); font-weight: 700; }
+
+        .cta-section {
+            z-index: 10;
+        }
+
+        .cta-btn {
+            background: var(--amber);
+            color: #000;
+            font-size: 46px;
+            font-weight: 800;
+            padding: 50px 0;
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .benefits-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            font-size: 28px;
+            color: var(--stone);
+            font-weight: 500;
+        }
+
+        .benefits-row span { color: var(--amber); }
+
+        /* Decorative Large Character */
+        .bg-char {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 1200px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.02);
+            top: 20%;
+            right: -200px;
+            z-index: 0;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="full-canvas">
+        <div class="noise"></div>
+        <div class="bg-gradient"></div>
+        
+        <img src="kitchen.png" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.35; z-index:0;" />
+
+        <div class="brand-header">
+            Tem<em>Em</em>Casa
+        </div>
+
+        <div class="main-content">
+            <div class="headline">
+                Geladeira<br>
+                cheia.<br>
+                <em>Cabeça</em><br>
+                vazia.
+            </div>
+            
+            <div class="separator"></div>
+
+            <div class="sub-headline">
+                O <b>TemEmCasa</b> gera sua receita em 30 segundos.<br>
+                Com o que você já tem em casa.
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-btn" style="font-size:42px; padding:45px 0; line-height:1.2; flex-direction:column; gap:10px;">
+                <span>Clique em "Saiba Mais"</span>
+                <span style="font-size:38px; opacity:0.9;">e gere sua receita agora →</span>
+            </div>
+            
+            <div class="benefits-row">
+                <span>✓</span> Sem baixar nada  <span>✓</span> Direto no celular
+            </div>
+        </div>
+    </div>
+</body>
+</html>

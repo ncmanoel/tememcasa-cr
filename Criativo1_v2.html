@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criativo 1 - V2 (Premium Brand)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0C0D0A;
+            --amber: #C9975A;
+            --amber-bright: #F5A623;
+            --parchment: #F7F7F7;
+            --stone: #9A9690;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--ink);
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .story-container {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            background-color: var(--ink);
+            background-image: radial-gradient(circle at 50% 50%, rgba(201, 151, 90, 0.08) 0%, transparent 70%);
+        }
+
+        /* Safe Zone (1080x1080 Centered) */
+        .safe-zone {
+            width: 1080px;
+            height: 1080px;
+            margin-top: 420px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 100px;
+        }
+
+        /* Background Harmony */
+        .top-harmony, .bottom-harmony {
+            position: absolute;
+            left: 0;
+            width: 1080px;
+            height: 420px;
+            z-index: 1;
+        }
+        .top-harmony { top: 0; background: linear-gradient(to bottom, #000, var(--ink)); }
+        .bottom-harmony { bottom: 0; background: linear-gradient(to top, #000, var(--ink)); }
+
+        /* Graphics */
+        .noise {
+            position: absolute;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Typography */
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            font-weight: 900;
+            color: var(--parchment);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 50px;
+        }
+
+        .headline em {
+            font-style: italic;
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .sub-headline {
+            font-size: 42px;
+            color: var(--stone);
+            margin-bottom: 90px;
+            line-height: 1.6;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .cta-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--amber) 0%, #B58448 100%);
+            color: #000;
+            font-size: 40px;
+            font-weight: 800;
+            padding: 44px 0;
+            border-radius: 100px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 20px rgba(201,151,90,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--parchment);
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .badge span { color: var(--amber); }
+
+        .footer-info {
+            position: absolute;
+            bottom: 120px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 28px;
+            color: rgba(255,255,255,0.3);
+            font-weight: 500;
+        }
+
+        .dot { height: 12px; width: 12px; background: var(--amber); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Abstract visual */
+        .glass-orb {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201,151,90,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: 20%;
+            right: -300px;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="story-container">
+        <div class="noise"></div>
+        <div class="top-harmony"></div>
+        
+        <img src="kitchen.png" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.28; mix-blend-mode: luminosity;" />
+        
+        <div class="badge">Tem<span>Em</span>Casa <div class="dot"></div></div>
+        
+        <div class="safe-zone">
+            <div class="headline">
+                Geladeira cheia.<br>
+                <em>Cabeça vazia.</em><br>
+                Todo dia.
+            </div>
+            
+            <div class="sub-headline">
+                O TemEmCasa <b>gera sua receita</b> em 30 segundos.<br>
+                Inteligência Artificial na sua cozinha.
+            </div>
+
+            <div class="cta-wrap">
+                <div class="cta-btn" style="font-size:36px; padding:40px 20px; line-height:1.2;">Clique em "Saiba Mais"<br>e gere sua receita agora →</div>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            R$ 5,00 · Sem baixar nada · Direto no navegador
+        </div>
+
+        <div class="bottom-harmony"></div>
+    </div>
+</body>
+</html>

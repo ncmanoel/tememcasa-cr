@@ -1,0 +1,99 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.ad{width:320px;height:430px;background:#fffbf0;border-radius:20px;overflow:hidden;position:relative;font-family:-apple-system,BlinkMacSystemFont,sans-serif;margin:0 auto;}
+.top-section{padding:22px 22px 0;}
+.wood-texture{height:5px;background:repeating-linear-gradient(90deg,#d4a96a 0px,#c8a060 8px,#d4a96a 10px);opacity:.3;margin:-2px 0 0;}
+.cutting-board{background:#f5e6cc;border-radius:12px;padding:16px 16px 12px;border:1px solid #e8d0a0;margin:0 20px;}
+.ing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.ing-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.ing-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,0.06);}
+.plus-zone{text-align:center;padding:10px 0 8px;}
+.arrow-down{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:14px solid #d97706;margin:0 auto;}
+.recipe-reveal{background:#fff;border-radius:12px;margin:0 20px;padding:14px 16px;border:2px solid #fbbf24;}
+.step-line{display:flex;align-items:flex-start;gap:6px;margin-bottom:5px;}
+.step-num{width:16px;height:16px;background:#f59e0b;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cta-zone{padding:12px 20px 0;}
+.cta-btn{background:#f59e0b;border-radius:10px;padding:12px;text-align:center;}
+.badge{position:absolute;top:18px;right:22px;background:#f59e0b;border-radius:20px;padding:4px 11px;}
+</style>
+<div style="padding:1.5rem 0;display:flex;justify-content:center;">
+<div class="ad">
+  <div class="badge"><span style="font-size:10px;color:#fff;font-weight:700;letter-spacing:.5px;">TEMEM.CASA</span></div>
+  <div class="top-section">
+    <p style="font-size:13px;font-weight:700;color:#92400e;letter-spacing:.3px;margin-bottom:2px;">O QUE VOCE TEM EM CASA:</p>
+    <p style="font-size:11px;color:#b45309;margin-bottom:12px;">Isso e suficiente.</p>
+  </div>
+  <div class="cutting-board">
+    <div class="ing-grid">
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#fef9c3;">
+          <div style="width:28px;height:28px;background:#fbbf24;border-radius:50%;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Ovo</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#f0fdf4;">
+          <div style="width:26px;height:24px;background:#4ade80;border-radius:3px;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Arroz</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#fff7ed;">
+          <div style="width:28px;height:20px;background:#fb923c;border-radius:4px;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Frango</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#fefce8;">
+          <div style="width:18px;height:22px;background:#a3e635;border-radius:3px 3px 50% 50%;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Alho</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#fdf2f8;">
+          <div style="width:24px;height:24px;background:#f472b6;border-radius:50%;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Cebola</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#fff7ed;">
+          <div style="width:28px;height:18px;background:#f97316;border-radius:3px;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Cenoura</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#f0fdf4;">
+          <div style="width:26px;height:26px;background:#86efac;border-radius:50%;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">Batata</span>
+      </div>
+      <div class="ing-item">
+        <div class="ing-circle" style="background:#fef3c7;">
+          <div style="width:20px;height:26px;background:#fcd34d;border-radius:2px;"></div>
+        </div>
+        <span style="font-size:9px;font-weight:600;color:#92400e;text-align:center;">+qualquer</span>
+      </div>
+    </div>
+  </div>
+  <div class="plus-zone">
+    <p style="font-size:11px;color:#d97706;font-weight:600;margin-bottom:6px;">A IA transforma tudo isso em →</p>
+    <div class="arrow-down"></div>
+  </div>
+  <div class="recipe-reveal">
+    <p style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:6px;">Frango caipira com legumes</p>
+    <p style="font-size:11px;color:#b45309;margin-bottom:8px;">20 min · 1 panela · Pouca luca</p>
+    <div class="step-line">
+      <div class="step-num"><span style="font-size:8px;color:#fff;font-weight:700;">1</span></div>
+      <p style="font-size:10px;color:#374151;">Refogue o alho e a cebola por 3 min</p>
+    </div>
+    <div class="step-line">
+      <div class="step-num"><span style="font-size:8px;color:#fff;font-weight:700;">2</span></div>
+      <p style="font-size:10px;color:#374151;">Acrescente o frango e os legumes</p>
+    </div>
+  </div>
+  <div class="cta-zone">
+    <div class="cta-btn"><span style="font-size:13px;font-weight:700;color:#fff;">Gerar minha receita agora →</span></div>
+  </div>
+</div>
+</div>

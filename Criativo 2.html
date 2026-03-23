@@ -1,0 +1,71 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.ad{width:320px;height:430px;background:#f0fdf4;border-radius:20px;overflow:hidden;position:relative;font-family:-apple-system,BlinkMacSystemFont,sans-serif;margin:0 auto;}
+.bg-circle{position:absolute;width:280px;height:280px;background:#dcfce7;border-radius:50%;top:-60px;right:-60px;}
+.phone-wrap{display:flex;justify-content:center;padding:32px 0 14px;}
+.phone{width:156px;height:230px;background:#111827;border-radius:24px;padding:8px;border:2px solid #1f2937;position:relative;}
+.notch{width:44px;height:6px;background:#1f2937;border-radius:3px;margin:0 auto 6px;position:relative;z-index:2;}
+.screen{background:#fff;border-radius:16px;height:calc(100% - 12px);overflow:hidden;}
+.app-header{background:#15803d;padding:7px 10px;display:flex;align-items:center;gap:5px;}
+.app-dot{width:6px;height:6px;background:rgba(255,255,255,0.5);border-radius:50%;}
+.input-bar{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;margin:8px 8px 5px;padding:6px 8px;}
+.chip{background:#dcfce7;color:#14532d;border-radius:20px;padding:2px 7px;font-size:8px;font-weight:600;display:inline-block;margin:0 2px 4px 8px;}
+.recipe-card{background:#f0fdf4;margin:4px 8px;border-radius:7px;padding:7px 8px;border-left:3px solid #16a34a;}
+.step-dot{width:5px;height:5px;background:#16a34a;border-radius:50%;display:inline-block;margin-right:4px;}
+.stat-row{display:flex;gap:8px;padding:0 24px;margin-bottom:16px;}
+.stat-box{flex:1;background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #bbf7d0;text-align:center;}
+.badge-green{position:absolute;top:18px;left:22px;background:#15803d;border-radius:20px;padding:4px 11px;}
+</style>
+<div style="padding:1.5rem 0;display:flex;justify-content:center;">
+<div class="ad">
+  <div class="bg-circle"></div>
+  <div class="badge-green"><span style="font-size:10px;color:#fff;font-weight:700;letter-spacing:.5px;">TEMEM.CASA</span></div>
+  <div style="padding:52px 24px 0;position:relative;z-index:1;">
+    <p style="font-size:11px;font-weight:700;color:#15803d;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Receita pronta em</p>
+    <p style="font-size:52px;font-weight:900;color:#14532d;line-height:1;margin-bottom:2px;">30<span style="font-size:22px;color:#16a34a;"> seg</span></p>
+    <p style="font-size:12px;color:#4d7c0f;margin-bottom:18px;">Com o que voce tem em casa. Agora.</p>
+  </div>
+  <div class="phone-wrap" style="padding-top:4px;position:relative;z-index:1;">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="app-header">
+          <div class="app-dot"></div>
+          <span style="font-size:9px;color:#fff;font-weight:700;">TemEmCasa</span>
+        </div>
+        <div class="input-bar">
+          <p style="font-size:8px;color:#374151;">frango, batata, cebola, alho...</p>
+        </div>
+        <div><span class="chip">frango</span><span class="chip">batata</span><span class="chip">alho</span></div>
+        <div class="recipe-card">
+          <p style="font-size:9px;font-weight:700;color:#14532d;margin-bottom:3px;">Frango assado com batata rustica</p>
+          <p style="font-size:8px;color:#4d7c0f;margin-bottom:5px;">25 min · 1 frigideira</p>
+          <div style="display:flex;align-items:center;"><div class="step-dot"></div><p style="font-size:7px;color:#374151;">Tempere o frango com alho e sal...</p></div>
+          <div style="display:flex;align-items:center;margin-top:3px;"><div class="step-dot"></div><p style="font-size:7px;color:#374151;">Corte a batata em cubos pequenos...</p></div>
+          <div style="display:flex;align-items:center;margin-top:3px;"><div class="step-dot"></div><p style="font-size:7px;color:#374151;">Leve ao forno por 25 minutos...</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-box">
+      <p style="font-size:17px;font-weight:800;color:#15803d;">R$ 5</p>
+      <p style="font-size:9px;color:#4d7c0f;">para comecar</p>
+    </div>
+    <div class="stat-box">
+      <p style="font-size:17px;font-weight:800;color:#15803d;">0</p>
+      <p style="font-size:9px;color:#4d7c0f;">apps pra baixar</p>
+    </div>
+    <div class="stat-box">
+      <p style="font-size:17px;font-weight:800;color:#15803d;">30s</p>
+      <p style="font-size:9px;color:#4d7c0f;">por receita</p>
+    </div>
+  </div>
+  <div style="padding:0 20px;">
+    <div style="background:#15803d;border-radius:10px;padding:12px;text-align:center;">
+      <span style="font-size:13px;font-weight:700;color:#fff;">Ver o app funcionando →</span>
+    </div>
+  </div>
+</div>
+</div>
