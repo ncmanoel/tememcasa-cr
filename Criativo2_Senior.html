@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criativo 2 - High Fidelity (Senior)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --ink: #0C0D0A;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .ad-container {
+            width: 320px;
+            height: 480px;
+            background: var(--ink);
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+        }
+
+        .content {
+            position: relative;
+            padding: 24px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 38px;
+            line-height: 1;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .headline em { color: var(--amber); font-style: italic; }
+
+        .subheadline {
+            color: #9CA3AF;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        /* REALISTIC APP MOCKUP */
+        .app-shell {
+            flex: 1;
+            background: #000;
+            border-radius: 16px 16px 0 0;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+        }
+
+        .app-header {
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 900;
+            color: white;
+        }
+        .app-logo span { color: var(--amber); }
+
+        .app-credits {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .app-body {
+            padding: 15px;
+            flex: 1;
+        }
+
+        .chip-container {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .app-chip {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: #D1D5DB;
+            font-size: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .recipe-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            animation: slide-up 0.5s ease-out;
+        }
+
+        @keyframes slide-up {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .recipe-title {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .recipe-meta {
+            color: #6B7280;
+            font-size: 9px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .step {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .step-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--emerald);
+            border-radius: 2px;
+            margin-top: 4px;
+        }
+
+        .step-text {
+            color: #9CA3AF;
+            font-size: 8px;
+            line-height: 1.3;
+        }
+
+        /* CTA SECTION */
+        .cta-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(180deg, transparent 0%, var(--ink) 30%);
+            padding: 20px 24px 28px;
+            z-index: 20;
+        }
+
+        .cta-btn {
+            background: var(--amber);
+            color: #000;
+            text-decoration: none;
+            display: block;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
+            transition: 0.2s;
+        }
+
+        .cta-btn:active { transform: scale(0.97); }
+
+        .price-label {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 10px;
+            color: #4B5563;
+        }
+        .price-label b { color: var(--emerald); }
+
+        /* DECORATION */
+        .pulse-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+            filter: blur(30px);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="ad-container">
+    <div class="pulse-bg"></div>
+    
+    <div class="content">
+        <h1 class="headline">Tudo vira<br><em>banquete.</em></h1>
+        <p class="subheadline">Gere receitas gourmet com as sobras da geladeira em segundos.</p>
+
+        <div class="app-shell">
+            <div class="app-header">
+                <div class="app-logo">Tem<span>Em</span>Casa</div>
+                <div class="app-credits">💎 10 Créditos</div>
+            </div>
+            
+            <div class="app-body">
+                <div class="chip-container">
+                    <div class="app-chip">arroz</div>
+                    <div class="app-chip">frango</div>
+                    <div class="app-chip">cebola</div>
+                </div>
+
+                <div class="recipe-card">
+                    <p class="recipe-title">Arroz Thai de Frango</p>
+                    <div class="recipe-meta">
+                        <span>⚡ 15 min</span>
+                        <span>🔥 Fácil</span>
+                        <span>⭐ Top</span>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-dot"></div>
+                        <p class="step-text">Refogue o frango com a cebola até dourar...</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-dot"></div>
+                        <p class="step-text">Adicione o arroz e o tempero secreto da IA...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-footer">
+        <a href="#" class="cta-btn">
+            CLIQUE ABAIXO E CRIE SUA RECEITA AGORA →
+        </a>
+        <p class="price-label">Comece por apenas <b>R$ 5,00</b> • Sem baixar nada</p>
+    </div>
+</div>
+
+</body>
+</html>

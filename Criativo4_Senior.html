@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criativo 4 - Senior (AI Scan)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --ink: #0C0D0A;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--ink);
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        .canvas {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            background-image: url("ingredients_scene_premium_1774357335707.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* OVERLAY GRADIENT */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.8) 100%);
+            z-index: 2;
+        }
+
+        .noise {
+            position: absolute;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* SCANNER LINE */
+        .scanner-line {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--emerald);
+            box-shadow: 0 0 40px var(--emerald), 0 0 80px rgba(16, 185, 129, 0.5);
+            z-index: 10;
+            animation: scan 4s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 10%; opacity: 0; }
+            5% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 70%; opacity: 0; }
+        }
+
+        /* INGREDIENT TAGS */
+        .tag {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 5;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        /* Timing tags with scanner */
+        .tag-eggs { top: 25%; left: 20%; animation: tag-in 0.5s ease-out forwards; animation-delay: 0.8s; }
+        .tag-onion { top: 40%; right: 25%; animation: tag-in 0.5s ease-out forwards; animation-delay: 1.6s; }
+        .tag-garlic { top: 55%; left: 35%; animation: tag-in 0.5s ease-out forwards; animation-delay: 2.4s; }
+
+        @keyframes tag-in {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* HEADLINE */
+        .header {
+            position: absolute;
+            top: 140px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            padding: 0 80px;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 90px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .headline em { color: var(--amber); font-style: italic; }
+
+        .subheadline {
+            font-size: 32px;
+            color: #ccc;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* FINAL REVEAL (APP UI) */
+        .app-reveal {
+            position: absolute;
+            bottom: 400px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 850px;
+            background: rgba(12, 13, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            padding: 60px;
+            z-index: 20;
+            box-shadow: 0 60px 120px rgba(0,0,0,0.8);
+            opacity: 0;
+            animation: app-pop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes app-pop {
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .recipe-chip {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .recipe-name { font-size: 52px; font-weight: 900; margin-bottom: 10px; }
+        .recipe-desc { color: #9CA3AF; font-size: 28px; line-height: 1.4; margin-bottom: 40px; }
+
+        .recipe-stats { display: flex; gap: 30px; border-top: 1px solid var(--border); padding-top: 30px; }
+        .stat { color: #fff; font-size: 24px; font-weight: 700; }
+        .stat span { color: #666; font-weight: 400; }
+
+        /* FOOTER CTA */
+        .footer-cta {
+            position: absolute;
+            bottom: 120px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 30;
+            padding: 0 80px;
+        }
+
+        .cta-btn {
+            background: var(--amber);
+            color: #000;
+            padding: 50px;
+            border-radius: 35px;
+            display: block;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 48px;
+            box-shadow: 0 40px 80px rgba(245, 158, 11, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .cta-sub { font-size: 32px; color: #666; font-weight: 600; }
+        .cta-sub b { color: var(--emerald); }
+
+    </style>
+</head>
+<body>
+
+<div class="canvas">
+    <div class="overlay"></div>
+    <div class="noise"></div>
+
+    <div class="header">
+        <p class="subheadline">Mecanismo de IA Ativo</p>
+        <h1 class="headline">O SALVADOR DA PÁTRIA.<br><span>O TemEmCasa resolve seu jantar.</span></h1>
+    </div>
+
+    <!-- SCANNER LASER -->
+    <div class="scanner-line"></div>
+
+    <!-- INGREDIENT TAGS -->
+    <div class="tag tag-eggs">Ovos Caipiras</div>
+    <div class="tag tag-onion">Cebola Roxa</div>
+    <div class="tag tag-garlic">Alho Fresco</div>
+
+    <!-- REVEAL APP UI -->
+    <div class="app-reveal">
+        <div class="recipe-chip">TemEmCasa: O Mestre das Sobras</div>
+        <p class="recipe-name">O SEU JANTAR ESTÁ SALVO!</p>
+        <p class="recipe-desc">Chega de desperdício. Transformamos os itens básicos da sua geladeira em um banquete real em minutos.</p>
+        
+        <div class="recipe-stats">
+            <div class="stat">⚡ Rápido <span>tempo</span></div>
+            <div class="stat">🔥 Fácil <span>nível</span></div>
+            <div class="stat">🍳 Gourmet <span>padrão</span></div>
+        </div>
+    </div>
+
+    <div class="footer-cta">
+        <div style="margin-bottom: 30px;">
+            <p style="color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2;">Clique em <span style="color: var(--amber);">Saiba Mais</span> e tenha<br>Acesso Imediato.</p>
+        </div>
+        <p class="cta-sub">Teste por **R$ 5,00** • **Acesso Imediato**</p>
+    </div>
+</div>
+
+</body>
+</html>

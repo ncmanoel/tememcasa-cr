@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criativo 2 - Real Phone (Master)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --ink: #0C0D0A;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--ink);
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        .canvas {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            background: radial-gradient(circle at 50% 10%, #151612 0%, #000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 140px 80px 120px;
+        }
+
+        .noise {
+            position: absolute;
+            inset: 0;
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1200px;
+            height: 1200px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+            filter: blur(100px);
+            z-index: 1;
+        }
+
+        /* HEADER SECTION */
+        .hero-section {
+            z-index: 10;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 26px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 140px;
+            line-height: 0.95;
+            font-weight: 900;
+            letter-spacing: -5px;
+            margin-bottom: 30px;
+        }
+        .headline em { color: var(--amber); font-style: italic; }
+
+        /* REAL PHONE COMPONENT */
+        .phone-container {
+            z-index: 5;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone-wrapper {
+            position: relative;
+            display: inline-block;
+            height: 90%;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .phone-image {
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 50px 100px rgba(0,0,0,0.8));
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* THE SCREEN OVERLAY - Proportional to the phone wrapper */
+        .screen-content {
+            position: absolute;
+            top: 5.5%; /* Calibrado para o entalhe superior */
+            left: 7.5%;
+            width: 85%; /* Largura da tela em relação ao corpo do celular */
+            height: 89%; /* Altura da tela em relação ao corpo do celular */
+            background: #000;
+            border-radius: 50px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 6;
+        }
+
+        /* REFLEXO DE VIDRO SOBRE A TELA */
+        .glass-glare {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 40%, rgba(255,255,255,0.05) 60%, transparent 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* REAL APP UI COMPONENTS */
+        .app-header {
+            padding: 40px 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .app-logo { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; }
+        .app-logo span { color: var(--amber); }
+
+        .app-credits {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .app-body { padding: 40px 45px; }
+
+        .chips { display: flex; gap: 12px; margin-bottom: 30px; }
+        .chip { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 10px; font-size: 18px; color: #9CA3AF; }
+
+        .recipe-card {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 30px;
+            padding: 35px;
+            animation: slide-up 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slide-up {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .recipe-title { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+        .recipe-meta { font-size: 18px; color: #6B7280; display: flex; gap: 15px; margin-bottom: 30px; }
+
+        .step-item { display: flex; gap: 15px; margin-bottom: 15px; }
+        .dot { width: 10px; height: 10px; background: var(--emerald); border-radius: 50%; margin-top: 10px; }
+        .step-txt { font-size: 20px; color: #9CA3AF; line-height: 1.4; }
+
+        /* FOOTER CTA */
+        .footer-cta {
+            z-index: 20;
+            text-align: center;
+        }
+
+        .cta-btn {
+            background: var(--amber);
+            color: #000;
+            text-decoration: none;
+            display: block;
+            padding: 55px;
+            border-radius: 35px;
+            font-size: 48px;
+            font-weight: 900;
+            box-shadow: 0 40px 80px rgba(245, 158, 11, 0.35);
+            margin-bottom: 30px;
+        }
+
+        .cta-sub { font-size: 32px; color: #4B5563; }
+        .cta-sub b { color: var(--emerald); }
+
+    </style>
+</head>
+<body>
+
+<div class="canvas">
+    <div class="noise"></div>
+    <div class="ambient-glow"></div>
+
+    <div class="hero-section">
+        <div class="badge">A IA que cozinha com você</div>
+        <h1 class="headline">Tudo vira<br><em>banquete.</em></h1>
+    </div>
+
+    <div class="phone-container">
+        <div class="phone-wrapper">
+            <!-- A imagem real do celular como fundo do componente -->
+            <img src="smartphone_mockup_premium_1774355021812.png" class="phone-image">
+            
+            <!-- A tela real do App sobreposta -->
+            <div class="screen-content">
+                <div class="glass-glare"></div>
+                
+                <div class="app-header">
+                    <div class="app-logo">Tem<span>Em</span>Casa</div>
+                    <div class="app-credits">💎 10</div>
+                </div>
+                
+                <div class="app-body">
+                    <div class="chips">
+                        <div class="chip">frango</div>
+                        <div class="chip">limão</div>
+                        <div class="chip">pagrão</div>
+                    </div>
+
+                    <div class="recipe-card">
+                        <p class="recipe-title">Frango ao Limão Siciliano</p>
+                        <p class="recipe-meta">⚡ 15 min • 🔥 Fácil</p>
+                        
+                        <div class="step-item">
+                            <div class="dot"></div>
+                            <p class="step-txt">Grelhe o frango até dourar...</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="dot"></div>
+                            <p class="step-txt">Adicione o toque cítrico da IA...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-cta">
+        <a href="#" class="cta-btn">
+            CLIQUE ABAIXO E CRIE AGORA →
+        </a>
+        <p class="cta-sub">Teste por **R$ 5,00** • **Acesso Imediato**</p>
+    </div>
+</div>
+
+</body>
+</html>
